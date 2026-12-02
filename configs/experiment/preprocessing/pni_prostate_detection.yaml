@@ -11,3 +11,11 @@ defaults:
 # regions; radius 1 fragments regions, radius 3 flags more plain nerves.
 radius: 2
 min_tiles: 3
+
+# Pathologist review of the first report: Epithelium was oversensitive (asked for
+# ~60 %), and both classes fired on the edge of the section, giving false
+# contacts there. Edge tiles are mostly background; 0.5 keeps tiles at least half
+# on tissue.
+nerve_min_prob: null
+epithelium_min_prob: 0.6
+min_tissue_coverage: 0.5

@@ -1,8 +1,13 @@
 """Perineural invasion (PNI) candidates from tile-level tissue predictions.
 
-A tile is flagged when it is predicted Nerve and an Epithelium tile lies within
-``radius`` grid steps, or the other way round: tumour glands in prostate are
-epithelial, so invasion shows up as the two classes meeting. Flagged tiles are
+A tile is flagged when it is a Nerve detection and an Epithelium detection lies
+within ``radius`` grid steps, or the other way round: tumour glands in prostate
+are epithelial, so invasion shows up as the two classes meeting. A tile is a
+detection of a class when that class is its argmax, its probability reaches the
+class's ``*_min_prob`` (if set) and the tile is mostly tissue
+(``min_tissue_coverage``). The coverage floor keeps out tiles on the edge of the
+section, which are mostly background, never seen in training and often called
+Nerve or Epithelium. Flagged tiles are
 joined into 8-connected regions on the stride grid, and regions smaller than
 ``min_tiles`` are dropped. Regions are ranked per slide by size, which on the
 annotated slides was the feature that best separated PNI from other contacts.
@@ -19,6 +24,9 @@ Per slide the stage logs:
   from the same fused map the report shows as the tissue layer, so it sits on
   that map's Nerve cells exactly; the full regions (both sides of the contact,
   whole tile footprints) stay for comparison
+- ``detector_masks/<Nerve|Epithelium>/<slide file name>``: the cells of the fused
+  tissue map that hold the class and lie under a detection of it, i.e. what the
+  detection counted as that class after the thresholds
 - ``regions.csv``: all regions of all slides
 - ``stats/*.csv``: summary tables from ``pni.stats``
 - ``annotations/<slide file name>``: on annotated slides, the QuPath Nerve (128)
@@ -50,22 +58,48 @@ from pni import stats
 from pni.annotations import NERVE, PNI, load_qupath_annotations
 
 
+def detections(
+    tiles: pd.DataFrame,
+    class_index: int,
+    prob_column: str,
+    min_prob: float | None,
+    min_tissue_coverage: float,
+) -> np.ndarray:
+    """Tiles that count as a detection of one class.
+
+    Args:
+        tiles: Tiles of one slide with the predicted class index ``pred``, the
+            class probability ``prob_column`` and ``tissue_coverage``.
+        class_index: Index of the class.
+        prob_column: Column with the class's softmax probability.
+        min_prob: Lowest probability that still counts; ``None`` keeps every
+            argmax tile.
+        min_tissue_coverage: Lowest share of the tile footprint that the tissue
+            mask covers.
+    """
+    hit = tiles["pred"].to_numpy() == class_index
+    if min_prob is not None:
+        hit &= tiles[prob_column].to_numpy() >= min_prob
+    hit &= tiles["tissue_coverage"].to_numpy() >= min_tissue_coverage
+    return hit
+
+
 def flag_tiles(
     tiles: pd.DataFrame,
     stride: int,
-    nerve_index: int,
-    epithelium_index: int,
+    is_nerve: np.ndarray,
+    is_epithelium: np.ndarray,
     radius: int,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Grid of tiles where Nerve and Epithelium predictions meet.
+    """Grid of tiles where Nerve and Epithelium detections meet.
 
     Args:
-        tiles: Tiles of one slide with level coordinates ``x``, ``y`` and the
-            predicted class index ``pred``.
+        tiles: Tiles of one slide with level coordinates ``x``, ``y``.
         stride: Tiling stride in level pixels; tile ``(x, y)`` sits at grid cell
             ``(x // stride, y // stride)``.
-        nerve_index: Class index of Nerve.
-        epithelium_index: Class index of Epithelium.
+        is_nerve: Per tile of ``tiles``, whether it is a Nerve detection.
+        is_epithelium: Per tile of ``tiles``, whether it is an Epithelium
+            detection.
         radius: Chebyshev distance in grid steps within which the other class
             must occur.
 
@@ -74,13 +108,12 @@ def flag_tiles(
     """
     gx = (tiles["x"].to_numpy() // stride).astype(np.int64)
     gy = (tiles["y"].to_numpy() // stride).astype(np.int64)
-    pred = tiles["pred"].to_numpy()
     shape = (int(gy.max()) + 1, int(gx.max()) + 1)
 
     nerve = np.zeros(shape, dtype=bool)
     epithelium = np.zeros(shape, dtype=bool)
-    nerve[gy, gx] = pred == nerve_index
-    epithelium[gy, gx] = pred == epithelium_index
+    nerve[gy, gx] = is_nerve
+    epithelium[gy, gx] = is_epithelium
 
     window = np.ones((2 * radius + 1, 2 * radius + 1), dtype=bool)
     flag = (nerve & ndimage.binary_dilation(epithelium, window)) | (
@@ -219,8 +252,8 @@ def nerve_cells(
     return out
 
 
-def read_map_nerve(path: str, nerve_value: int, stride: int) -> np.ndarray:
-    """Cells of a tissue map TIFF that hold ``nerve_value``.
+def read_map_cells(path: str, stride: int) -> np.ndarray:
+    """Value of each stride cell of a tissue map TIFF.
 
     The map is constant over each stride cell, so one pixel per cell suffices.
     """
@@ -229,7 +262,27 @@ def read_map_nerve(path: str, nerve_value: int, stride: int) -> np.ndarray:
     image = pyvips.Image.new_from_file(path, access="sequential")
     cells = image.extract_band(0).subsample(stride, stride)
     data = np.frombuffer(cells.write_to_memory(), dtype=np.uint8)
-    return data.reshape(cells.height, cells.width) == nerve_value
+    return data.reshape(cells.height, cells.width)
+
+
+def detector_cells(
+    detected: np.ndarray,
+    map_class: np.ndarray,
+    stride: int,
+    tile_extent: int,
+) -> np.ndarray:
+    """Cells the fused map gives to a class that lie under a detection of it.
+
+    Args:
+        detected: Detections of the class on the tile grid.
+        map_class: Cells the fused tissue map gives to the class.
+        stride: Tiling stride in level pixels.
+        tile_extent: Tile size in level pixels, a multiple of ``stride``.
+    """
+    grid = footprint_grid(detected, stride, tile_extent)
+    rows = min(grid.shape[0], map_class.shape[0])
+    cols = min(grid.shape[1], map_class.shape[1])
+    return grid[:rows, :cols] & map_class[:rows, :cols]
 
 
 def footprint_grid(labels: np.ndarray, stride: int, tile_extent: int) -> np.ndarray:
@@ -362,13 +415,33 @@ def write_mask(
 @autolog
 def main(config: DictConfig, logger: MLFlowLogger) -> None:
     artifacts = config.dataset.mlflow_artifacts
+    prob_columns = {
+        name: f"prob_{config[f'{name}_class']}" for name in ("nerve", "epithelium")
+    }
     predictions = pd.read_parquet(
         download_artifacts(
             run_id=artifacts.prediction_run_id,
             artifact_path="predictions/predictions.parquet",
         ),
-        columns=["slide_id", "x", "y", "pred"],
+        columns=["slide_id", "x", "y", "pred", *prob_columns.values()],
     )
+    coverage = pd.read_parquet(
+        download_artifacts(
+            run_id=artifacts.tissue_stats_run_id,
+            artifact_path=config.tissue_stats_artifact_path,
+        ),
+        columns=["slide_id", "x", "y", config.tissue_coverage_column],
+    ).rename(columns={config.tissue_coverage_column: "tissue_coverage"})
+    predictions = predictions.merge(
+        coverage, on=["slide_id", "x", "y"], how="left", validate="one_to_one"
+    )
+    if predictions["tissue_coverage"].isna().any():
+        missing = int(predictions["tissue_coverage"].isna().sum())
+        raise ValueError(
+            f"{missing} predicted tiles have no {config.tissue_coverage_column} in"
+            f" tissue stats run {artifacts.tissue_stats_run_id}"
+        )
+    min_probs = {name: config[f"{name}_min_prob"] for name in ("nerve", "epithelium")}
     slides = pd.read_parquet(
         download_artifacts(
             run_id=artifacts.tiling_run_id, artifact_path="test_split/slides.parquet"
@@ -382,7 +455,9 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
     # by ml.callbacks.tiff_prediction_map_writer.
     from ml.callbacks.tiff_prediction_map_writer import _spread_lut
 
-    nerve_value = int(_spread_lut(len(class_names))[nerve_index])
+    lut = _spread_lut(len(class_names))
+    nerve_value = int(lut[nerve_index])
+    epithelium_value = int(lut[epithelium_index])
 
     all_regions = []
     tables: dict[str, list[dict[str, Any]]] = {
@@ -404,8 +479,21 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
             downsample = float(slide["downsample"])
             tiles = predictions[predictions["slide_id"] == slide["id"]]
 
+            is_nerve, is_epithelium = (
+                detections(
+                    tiles,
+                    index,
+                    prob_columns[name],
+                    min_probs[name],
+                    config.min_tissue_coverage,
+                )
+                for name, index in (
+                    ("nerve", nerve_index),
+                    ("epithelium", epithelium_index),
+                )
+            )
             flag, nerve, epithelium = flag_tiles(
-                tiles, stride, nerve_index, epithelium_index, config.radius
+                tiles, stride, is_nerve, is_epithelium, config.radius
             )
             labels, regions = find_regions(flag, nerve, epithelium, config.min_tiles)
             records = regions.to_dict("records")
@@ -422,14 +510,23 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
                 artifact_path=f"prediction_maps_tiff/pred/{name}",
                 dst_path=tmp_dir + "/maps",
             )
-            cells = nerve_cells(
-                labels,
-                nerve,
-                read_map_nerve(map_path, nerve_value, stride),
-                stride,
-                tile_extent,
-            )
+            map_cells = read_map_cells(map_path, stride)
             Path(map_path).unlink()
+            cells = nerve_cells(
+                labels, nerve, map_cells == nerve_value, stride, tile_extent
+            )
+            for class_name, detected, map_value in (
+                (config.nerve_class, nerve, nerve_value),
+                (config.epithelium_class, epithelium, epithelium_value),
+            ):
+                write_mask(
+                    detector_cells(
+                        detected, map_cells == map_value, stride, tile_extent
+                    ),
+                    stride,
+                    slide,
+                    out / "detector_masks" / class_name / name,
+                )
             cell_y, cell_x = np.nonzero(cells)
             cell_rank = cells[cell_y, cell_x]
             nerve_records, nerve_polygons = [], []
@@ -486,6 +583,25 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
                 )
             )
             mlflow.log_metric(f"regions_{stem}", len(regions))
+            # Argmax tiles of each class kept, and dropped by the tissue floor
+            # (section edge) or by the probability threshold alone.
+            low_tissue = (
+                tiles["tissue_coverage"].to_numpy() < config.min_tissue_coverage
+            )
+            for metric_name, index, detected in (
+                ("nerve", nerve_index, is_nerve),
+                ("epithelium", epithelium_index, is_epithelium),
+            ):
+                argmax = tiles["pred"].to_numpy() == index
+                mlflow.log_metric(f"{metric_name}_tiles_{stem}", int(detected.sum()))
+                mlflow.log_metric(
+                    f"{metric_name}_tiles_low_tissue_{stem}",
+                    int((argmax & low_tissue).sum()),
+                )
+                mlflow.log_metric(
+                    f"{metric_name}_tiles_low_prob_{stem}",
+                    int((argmax & ~low_tissue & ~detected).sum()),
+                )
             mlflow.log_metric(f"nerve_regions_{stem}", len(nerve_regions))
             # Share of the Nerve tiles' footprint that the fused map calls Nerve.
             footprint = nerve_cells(

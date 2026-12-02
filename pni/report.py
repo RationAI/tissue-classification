@@ -2,10 +2,10 @@
 
 One card per slide of the dataset, with Czech text for the pathologist: the
 slide, the nerve side of the PNI candidate regions (shown on open), the nerve
-and epithelium detections and probabilities of the prediction run they were
-derived from and the pathologist's outlines (off on open, toggled in the
-viewer's layer panel). The page is
-written locally and not published anywhere.
+and epithelium detections after the detection's thresholds, the class
+probabilities of the prediction run they were derived from and the
+pathologist's outlines (off on open, toggled in the viewer's layer panel). The
+page is written locally and not published anywhere.
 
 Needs only the MLflow tracking API (in-cluster, or tunnelled): the slides are
 taken from the dataset's slide map, so nothing has to be mounted where it runs.
@@ -42,20 +42,40 @@ CANDIDATE_COLOR = "#00e5ff"
 ANNOTATION_COLORS = {"Nerve": "#00c853", "PNI": "#ff00ff"}
 
 
-def detector_mask(run_id: str, class_name: str) -> Mask:
-    """One class of the fused tissue map: the cells the detection used as it."""
-    labels = [name for name, _, _ in TISSUE_CLASSES]
-    n = len(TISSUE_CLASSES)
-    index = labels.index(class_name)
+def detector_mask(run_id: str, class_name: str, folder: str) -> Mask:
+    """Cells the detection counted as one class, after its thresholds."""
+    color = next(c for name, c, _ in TISSUE_CLASSES if name == class_name)
     return Mask(
         f"Detektor: {class_name.lower()}",
-        MlflowRun(run_id, "prediction_maps_tiff/pred"),
-        classes=n + 1,
-        palette=["#000000", *(color for _, color, _ in TISSUE_CLASSES)],
-        breaks=[round((k + 0.5) / n, 4) for k in range(n)],
-        mask=[0] + [int(i == index) for i in range(n)],
+        MlflowRun(run_id, f"detector_masks/{folder}"),
+        classes=2,
+        palette=["#000000", color],
+        breaks=[0.5],
+        mask=[0, 1],
         opacity=0.5,
     )
+
+
+def threshold_note(params: dict[str, str]) -> str:
+    """Czech sentence on the detection thresholds the run used."""
+
+    def percent(key: str) -> str | None:
+        value = params.get(key)
+        if value is None or value in ("None", "null"):
+            return None
+        return f"{float(value) * 100:.0f} %"
+
+    parts = []
+    for key, label in (("nerve_min_prob", "nerv"), ("epithelium_min_prob", "epitel")):
+        if (p := percent(key)) is not None:
+            parts.append(f"{label} jen s pravděpodobností alespoň {p}")
+    if (p := percent("min_tissue_coverage")) is not None and p != "0 %":
+        parts.append(
+            f"jen dlaždice, které z alespoň {p} pokrývá tkáň (potlačuje okraj řezu)"
+        )
+    if not parts:
+        return ""
+    return " Detekce bere " + "; ".join(parts) + "."
 
 
 def probability_mask(run_id: str, class_name: str, folder: str) -> Mask:
@@ -132,14 +152,15 @@ def main() -> None:
             flow.download(artifacts.mapping_run_id, artifacts.mapping_filename, tmp)
         )
     metrics = flow.metrics(detection)
+    params = dict(flow.client.get_run(detection).data.params or {})
     predictions = artifacts.prediction_run_id
 
     matrix = case_matrix(
         sorted(slide_map["wsi_path"]),
         [
             candidate_mask(detection),
-            detector_mask(predictions, "Nerv"),
-            detector_mask(predictions, "Epitel"),
+            detector_mask(detection, "Nerv", "Nerve"),
+            detector_mask(detection, "Epitel", "Epithelium"),
             probability_mask(predictions, "Nerv", "Nerve"),
             probability_mask(predictions, "Epitel", "Epithelium"),
             annotation_mask(detection),
@@ -157,7 +178,9 @@ def main() -> None:
         preamble=(
             "Tyrkysově vyznačení kandidáti na perineurální invazi jsou místa, která"
             " model klasifikuje jako nerv a hned vedle nich (v sousední dlaždici,"
-            " cca 110 µm) jako epitel. Nejde o diagnózy. Zobrazuje se jen nervová"
+            " cca 110 µm) jako epitel."
+            f"{threshold_note(params)}"
+            " Nejde o diagnózy. Zobrazuje se jen nervová"
             " část kontaktu. Další vrstvy jsou při otevření vypnuté a zapínají se"
             " v panelu vrstev. Pro rozbor chyb: 'Detektor: nerv' (žlutě) a"
             " 'Detektor: epitel' (modře) ukazují, kde model danou tkáň určil a"
