@@ -70,9 +70,7 @@ def threshold_note(params: dict[str, str]) -> str:
         if (p := percent(key)) is not None:
             parts.append(f"{label} jen s pravděpodobností alespoň {p}")
     if (p := percent("min_tissue_coverage")) is not None and p != "0 %":
-        parts.append(
-            f"jen dlaždice, které z alespoň {p} pokrývá tkáň (potlačuje okraj řezu)"
-        )
+        parts.append(f"jen dlaždice pokryté tkání alespoň z {p} (potlačuje okraj řezu)")
     if not parts:
         return ""
     return " Detekce bere " + "; ".join(parts) + "."
@@ -152,7 +150,7 @@ def main() -> None:
             flow.download(artifacts.mapping_run_id, artifacts.mapping_filename, tmp)
         )
     metrics = flow.metrics(detection)
-    params = dict(flow.client.get_run(detection).data.params or {})
+    params = dict(flow.client().get_run(detection).data.params or {})
     predictions = artifacts.prediction_run_id
 
     matrix = case_matrix(
