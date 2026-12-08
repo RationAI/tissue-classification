@@ -1,0 +1,902 @@
+-<!doctype html>
+<html lang="en">
+  <head>
+    <title>Kandidáti na perineurální invazi · prostata, případ 2025_01403</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+:root {
+  --rf-bg: #ffffff;
+  --rf-fg: #16191d;
+  --rf-muted: #5b6572;
+  --rf-line: #dfe3e8;
+  --rf-card: #fbfcfd;
+  --rf-accent: #0b6bcb;
+  --rf-error: #b3261e;
+  --rf-radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  .rf-root:not(.rf-light) {
+    --rf-bg: #171a1e;
+    --rf-fg: #e6e9ed;
+    --rf-muted: #9aa4b0;
+    --rf-line: #2c3238;
+    --rf-card: #1d2126;
+    --rf-accent: #6cb2f7;
+    --rf-error: #ff8077;
+  }
+}
+.rf-root.rf-dark {
+  --rf-bg: #171a1e;
+  --rf-fg: #e6e9ed;
+  --rf-muted: #9aa4b0;
+  --rf-line: #2c3238;
+  --rf-card: #1d2126;
+  --rf-accent: #6cb2f7;
+  --rf-error: #ff8077;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--rf-bg);
+  color: var(--rf-fg);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.rf-main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 64px; }
+.rf-title { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.rf-subtitle { color: var(--rf-muted); margin: 0 0 28px; }
+/* The one paragraph a page holds of its own. Max-width, not the grid's full
+   width: a line of prose across 1400px is unreadable, and this is the only text
+   a reader has to read rather than look at. */
+.rf-preamble { margin: -12px 0 28px; max-width: 72ch; color: var(--rf-fg); }
+.rf-subtitle + .rf-preamble { margin-top: -12px; }
+.rf-block { margin: 0 0 28px; }
+.rf-card {
+  border: 1px solid var(--rf-line);
+  border-radius: var(--rf-radius);
+  background: var(--rf-card);
+  padding: 16px;
+}
+a { color: var(--rf-accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rf-line); }
+th { font-weight: 600; color: var(--rf-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+tbody tr:last-child td { border-bottom: none; }
+.rf-error {
+  border: 1px solid var(--rf-error);
+  color: var(--rf-error);
+  border-radius: var(--rf-radius);
+  padding: 10px 14px;
+}
+
+.rf-slide-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+/* Grid items default to min-width: auto, so one wide child -- a session's
+   JSON, a long DataID -- widens the track and pushes the page past the
+   viewport. Cards stay inside their column and scroll instead. */
+.rf-slide-grid > * { min-width: 0; }
+.rf-slide-grid-wrap > summary {
+  cursor: pointer; font-weight: 600; font-size: 1.15rem; margin-bottom: 12px;
+}
+.rf-slide-grid-wrap h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.rf-slide-card { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rf-slide-card .rf-thumbs { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.rf-slide-card .rf-thumb {
+  flex: 1 1 110px; aspect-ratio: 1 / 1; overflow: hidden;
+  border: 1px solid var(--rf-line); border-radius: 8px; background: var(--rf-card);
+  display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%;
+}
+.rf-slide-card .rf-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rf-slide-card .rf-thumb.rf-no-img { color: var(--rf-muted); font-size: 0.8rem; }
+.rf-slide-card figcaption { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rf-slide-card .rf-name { font-weight: 600; overflow-wrap: anywhere; }
+.rf-slide-card .rf-meta, .rf-slide-card .rf-note { color: var(--rf-muted); font-size: 0.85rem; }
+.rf-slide-card details { font-size: 0.8rem; min-width: 0; }
+.rf-slide-card summary { cursor: pointer; color: var(--rf-muted); }
+.rf-slide-card pre {
+  max-height: 240px; overflow: auto; background: var(--rf-bg);
+  white-space: pre-wrap; word-break: break-word;
+  border: 1px solid var(--rf-line); border-radius: 8px; padding: 8px; margin: 8px 0 0;
+}</style>
+  </head>
+  <body>
+    <div class="rf-root">
+<main class="rf-main">        <h1 class="rf-title">Kandidáti na perineurální invazi · prostata, případ 2025_01403</h1>
+        <p class="rf-subtitle">4 skeny · detekce 6ac8a2d0 · predikce tkáně 5ea2e294</p>
+        <p class="rf-preamble">Tyrkysově vyznačení kandidáti na perineurální invazi jsou místa, která model klasifikuje jako nerv a hned vedle nich (v sousední dlaždici, cca 110 µm) jako epitel. Detekce bere epitel jen s pravděpodobností alespoň 60 %; jen dlaždice pokryté tkání alespoň z 50 % (potlačuje okraj řezu). Nejde o diagnózy. Zobrazuje se jen nervová část kontaktu. Další vrstvy jsou při otevření vypnuté a zapínají se v panelu vrstev. Pro rozbor chyb: 'Detektor: nerv' (žlutě) a 'Detektor: epitel' (modře) ukazují, kde model danou tkáň určil a detekce s ní počítala; 'Pravděpodobnost: nerv / epitel' ukazuje, jak si tím model byl jistý (sytější barva = vyšší pravděpodobnost), takže je vidět i tkáň, kterou model téměř určil jinak. U skenů -17 a -21 jsou také Vaše anotace z QuPathu (nervy zeleně, PNI purpurově). Skeny -23 a -25 anotované nejsou.</p>
+        <div class="rf-block">
+          <div id="slide-grid_01" class="rf-slide-grid-wrap">
+            <div class="rf-slide-grid">
+<figure id="slide-grid_01_card0" class="rf-card rf-slide-card">                <div class="rf-thumbs">
+<a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-17.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-17.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-17.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_5%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Anotace%20patologa%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B6%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300c853%22%2C%22%23ff00ff%22%5D%2C%22steps%22%3A3%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.25%2C0.75%5D%2C%22mask%22%3A%5B0%2C1%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener" class="rf-thumb" title="2025_01403-3-17.mrxs"><img src="https://xopat.rationai.cloud.trusted.e-infra.cz/wsi-service/v3/slides/thumbnail/max_size/256/256?slide_id=data%2FMOU%2Finbox%2Fanotace+perineuralni+invaze+prostaty%2F2025_01403-3-17.mrxs.tiff" alt="2025_01403-3-17.mrxs" loading="lazy"></a>                </div>
+<figcaption><span class="rf-name">2025_01403-3-17.mrxs</span><span class="rf-meta">6 layers</span>                  <p class="rf-note">127 kandidátů · zasaženo anotací PNI 54/69 · zasaženo anotací nervů 74/264</p>
+<details><summary>session</summary><pre>{
+  "params": {},
+  "data": [
+    "data/MOU/inbox/anotace perineuralni invaze prostaty/2025_01403-3-17.mrxs.tiff",
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-17.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    }
+  ],
+  "background": [
+    {
+      "dataReference": 0,
+      "name": "2025_01403-3-17.mrxs",
+      "visualizationIndex": 0
+    }
+  ],
+  "visualizations": [
+    {
+      "name": "2025_01403-3-17.mrxs",
+      "shaders": {
+        "layer_shader_0": {
+          "type": "colormap",
+          "name": "Kandidáti PNI (nerv)",
+          "visible": 1,
+          "fixed": false,
+          "dataReferences": [
+            1
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00e5ff"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.6
+          }
+        },
+        "layer_shader_1": {
+          "type": "colormap",
+          "name": "Detektor: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            2
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#ffd400"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_2": {
+          "type": "colormap",
+          "name": "Detektor: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            3
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#1f77b4"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_3": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            4
+          ],
+          "params": {
+            "color": "#ffd400",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_4": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            5
+          ],
+          "params": {
+            "color": "#1f77b4",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_5": {
+          "type": "colormap",
+          "name": "Anotace patologa",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            6
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00c853",
+                "#ff00ff"
+              ],
+              "steps": 3
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.25,
+                0.75
+              ],
+              "mask": [
+                0,
+                1,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        }
+      }
+    }
+  ],
+  "plugins": {}
+}</pre></details><a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-17.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-17.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-17.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-17.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_5%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Anotace%20patologa%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B6%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300c853%22%2C%22%23ff00ff%22%5D%2C%22steps%22%3A3%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.25%2C0.75%5D%2C%22mask%22%3A%5B0%2C1%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener">Open in xOpat</a></figcaption></figure><figure id="slide-grid_01_card1" class="rf-card rf-slide-card">                <div class="rf-thumbs">
+<a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-21.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-21.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-21.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_5%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Anotace%20patologa%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B6%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300c853%22%2C%22%23ff00ff%22%5D%2C%22steps%22%3A3%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.25%2C0.75%5D%2C%22mask%22%3A%5B0%2C1%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener" class="rf-thumb" title="2025_01403-3-21.mrxs"><img src="https://xopat.rationai.cloud.trusted.e-infra.cz/wsi-service/v3/slides/thumbnail/max_size/256/256?slide_id=data%2FMOU%2Finbox%2Fanotace+perineuralni+invaze+prostaty%2F2025_01403-3-21.mrxs.tiff" alt="2025_01403-3-21.mrxs" loading="lazy"></a>                </div>
+<figcaption><span class="rf-name">2025_01403-3-21.mrxs</span><span class="rf-meta">6 layers</span>                  <p class="rf-note">116 kandidátů · zasaženo anotací PNI 45/52 · zasaženo anotací nervů 35/66</p>
+<details><summary>session</summary><pre>{
+  "params": {},
+  "data": [
+    "data/MOU/inbox/anotace perineuralni invaze prostaty/2025_01403-3-21.mrxs.tiff",
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-21.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    }
+  ],
+  "background": [
+    {
+      "dataReference": 0,
+      "name": "2025_01403-3-21.mrxs",
+      "visualizationIndex": 0
+    }
+  ],
+  "visualizations": [
+    {
+      "name": "2025_01403-3-21.mrxs",
+      "shaders": {
+        "layer_shader_0": {
+          "type": "colormap",
+          "name": "Kandidáti PNI (nerv)",
+          "visible": 1,
+          "fixed": false,
+          "dataReferences": [
+            1
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00e5ff"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.6
+          }
+        },
+        "layer_shader_1": {
+          "type": "colormap",
+          "name": "Detektor: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            2
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#ffd400"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_2": {
+          "type": "colormap",
+          "name": "Detektor: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            3
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#1f77b4"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_3": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            4
+          ],
+          "params": {
+            "color": "#ffd400",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_4": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            5
+          ],
+          "params": {
+            "color": "#1f77b4",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_5": {
+          "type": "colormap",
+          "name": "Anotace patologa",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            6
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00c853",
+                "#ff00ff"
+              ],
+              "steps": 3
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.25,
+                0.75
+              ],
+              "mask": [
+                0,
+                1,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        }
+      }
+    }
+  ],
+  "plugins": {}
+}</pre></details><a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-21.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/annotations/2025_01403-3-21.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-21.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-21.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_5%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Anotace%20patologa%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B6%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300c853%22%2C%22%23ff00ff%22%5D%2C%22steps%22%3A3%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.25%2C0.75%5D%2C%22mask%22%3A%5B0%2C1%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener">Open in xOpat</a></figcaption></figure><figure id="slide-grid_01_card2" class="rf-card rf-slide-card">                <div class="rf-thumbs">
+<a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-23.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-23.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-23.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener" class="rf-thumb" title="2025_01403-3-23.mrxs"><img src="https://xopat.rationai.cloud.trusted.e-infra.cz/wsi-service/v3/slides/thumbnail/max_size/256/256?slide_id=data%2FMOU%2Finbox%2Fanotace+perineuralni+invaze+prostaty%2F2025_01403-3-23.mrxs.tiff" alt="2025_01403-3-23.mrxs" loading="lazy"></a>                </div>
+<figcaption><span class="rf-name">2025_01403-3-23.mrxs</span><span class="rf-meta">5 layers</span>                  <p class="rf-note">171 kandidátů · bez anotací</p>
+<details><summary>session</summary><pre>{
+  "params": {},
+  "data": [
+    "data/MOU/inbox/anotace perineuralni invaze prostaty/2025_01403-3-23.mrxs.tiff",
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-23.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-23.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-23.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-23.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-23.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    }
+  ],
+  "background": [
+    {
+      "dataReference": 0,
+      "name": "2025_01403-3-23.mrxs",
+      "visualizationIndex": 0
+    }
+  ],
+  "visualizations": [
+    {
+      "name": "2025_01403-3-23.mrxs",
+      "shaders": {
+        "layer_shader_0": {
+          "type": "colormap",
+          "name": "Kandidáti PNI (nerv)",
+          "visible": 1,
+          "fixed": false,
+          "dataReferences": [
+            1
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00e5ff"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.6
+          }
+        },
+        "layer_shader_1": {
+          "type": "colormap",
+          "name": "Detektor: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            2
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#ffd400"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_2": {
+          "type": "colormap",
+          "name": "Detektor: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            3
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#1f77b4"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_3": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            4
+          ],
+          "params": {
+            "color": "#ffd400",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_4": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            5
+          ],
+          "params": {
+            "color": "#1f77b4",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        }
+      }
+    }
+  ],
+  "plugins": {}
+}</pre></details><a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-23.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-23.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-23.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-23.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener">Open in xOpat</a></figcaption></figure><figure id="slide-grid_01_card3" class="rf-card rf-slide-card">                <div class="rf-thumbs">
+<a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-25.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-25.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-25.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener" class="rf-thumb" title="2025_01403-3-25.mrxs"><img src="https://xopat.rationai.cloud.trusted.e-infra.cz/wsi-service/v3/slides/thumbnail/max_size/256/256?slide_id=data%2FMOU%2Finbox%2Fanotace+perineuralni+invaze+prostaty%2F2025_01403-3-25.mrxs.tiff" alt="2025_01403-3-25.mrxs" loading="lazy"></a>                </div>
+<figcaption><span class="rf-name">2025_01403-3-25.mrxs</span><span class="rf-meta">5 layers</span>                  <p class="rf-note">123 kandidátů · bez anotací</p>
+<details><summary>session</summary><pre>{
+  "params": {},
+  "data": [
+    "data/MOU/inbox/anotace perineuralni invaze prostaty/2025_01403-3-25.mrxs.tiff",
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-25.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-25.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-25.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-25.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    },
+    {
+      "dataID": "mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-25.mrxs.tiff",
+      "options": {
+        "format": "png"
+      }
+    }
+  ],
+  "background": [
+    {
+      "dataReference": 0,
+      "name": "2025_01403-3-25.mrxs",
+      "visualizationIndex": 0
+    }
+  ],
+  "visualizations": [
+    {
+      "name": "2025_01403-3-25.mrxs",
+      "shaders": {
+        "layer_shader_0": {
+          "type": "colormap",
+          "name": "Kandidáti PNI (nerv)",
+          "visible": 1,
+          "fixed": false,
+          "dataReferences": [
+            1
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#00e5ff"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.6
+          }
+        },
+        "layer_shader_1": {
+          "type": "colormap",
+          "name": "Detektor: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            2
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#ffd400"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_2": {
+          "type": "colormap",
+          "name": "Detektor: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            3
+          ],
+          "params": {
+            "color": {
+              "type": "custom_colormap",
+              "default": [
+                "#000000",
+                "#1f77b4"
+              ],
+              "steps": 2
+            },
+            "threshold": {
+              "type": "advanced_slider",
+              "breaks": [
+                0.5
+              ],
+              "mask": [
+                0,
+                1
+              ]
+            },
+            "connect": true,
+            "opacity": 0.5
+          }
+        },
+        "layer_shader_3": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: nerv",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            4
+          ],
+          "params": {
+            "color": "#ffd400",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        },
+        "layer_shader_4": {
+          "type": "heatmap",
+          "name": "Pravděpodobnost: epitel",
+          "visible": 0,
+          "fixed": false,
+          "dataReferences": [
+            5
+          ],
+          "params": {
+            "color": "#1f77b4",
+            "threshold": 1.0,
+            "inverse": false,
+            "opacity": 0.7
+          }
+        }
+      }
+    }
+  ],
+  "plugins": {}
+}</pre></details><a href="https://xopat.rationai.cloud.trusted.e-infra.cz/v3/#%7B%22params%22%3A%7B%7D%2C%22data%22%3A%5B%22data/MOU/inbox/anotace%20perineuralni%20invaze%20prostaty/2025_01403-3-25.mrxs.tiff%22%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/nerve_masks/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Nerve/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/6ac8a2d0a343492d8f82152302f46b46/artifacts/detector_masks/Epithelium/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Nerve/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%2C%7B%22dataID%22%3A%22mflow/104/5ea2e294538f4f388d579969006fd615/artifacts/prediction_maps_tiff/prob/Epithelium/2025_01403-3-25.mrxs.tiff%22%2C%22options%22%3A%7B%22format%22%3A%22png%22%7D%7D%5D%2C%22background%22%3A%5B%7B%22dataReference%22%3A0%2C%22name%22%3A%222025_01403-3-25.mrxs%22%2C%22visualizationIndex%22%3A0%7D%5D%2C%22visualizations%22%3A%5B%7B%22name%22%3A%222025_01403-3-25.mrxs%22%2C%22shaders%22%3A%7B%22layer_shader_0%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Kandid%C3%A1ti%20PNI%20%28nerv%29%22%2C%22visible%22%3A1%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B1%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%2300e5ff%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.6%7D%7D%2C%22layer_shader_1%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B2%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%23ffd400%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_2%22%3A%7B%22type%22%3A%22colormap%22%2C%22name%22%3A%22Detektor%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B3%5D%2C%22params%22%3A%7B%22color%22%3A%7B%22type%22%3A%22custom_colormap%22%2C%22default%22%3A%5B%22%23000000%22%2C%22%231f77b4%22%5D%2C%22steps%22%3A2%7D%2C%22threshold%22%3A%7B%22type%22%3A%22advanced_slider%22%2C%22breaks%22%3A%5B0.5%5D%2C%22mask%22%3A%5B0%2C1%5D%7D%2C%22connect%22%3Atrue%2C%22opacity%22%3A0.5%7D%7D%2C%22layer_shader_3%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20nerv%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B4%5D%2C%22params%22%3A%7B%22color%22%3A%22%23ffd400%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%2C%22layer_shader_4%22%3A%7B%22type%22%3A%22heatmap%22%2C%22name%22%3A%22Pravd%C4%9Bpodobnost%3A%20epitel%22%2C%22visible%22%3A0%2C%22fixed%22%3Afalse%2C%22dataReferences%22%3A%5B5%5D%2C%22params%22%3A%7B%22color%22%3A%22%231f77b4%22%2C%22threshold%22%3A1.0%2C%22inverse%22%3Afalse%2C%22opacity%22%3A0.7%7D%7D%7D%7D%5D%2C%22plugins%22%3A%7B%7D%7D" target="_blank" rel="noopener">Open in xOpat</a></figcaption></figure>            </div>
+          </div>
+        </div>
+</main>    </div>
+  </body>
+</html>

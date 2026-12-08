@@ -1,0 +1,14 @@
+# @package _global_
+
+# Per-tile residual / folding / blur coverage of the PNI tiling run, from the masks
+# of pni_prostate_qc. Joined into pni.detect to drop detections on artifacts.
+defaults:
+  - /experiment/preprocessing/qc_stats_standard
+  - override /data: pni_prostate
+  - _self_
+
+mask_source:
+  local_path: ${project_path}/qc_masks/${dataset.name}
+
+splits:
+  - test

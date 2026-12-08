@@ -1,0 +1,11 @@
+# @package _global_
+
+# QC Service masks (residual artifacts, folding, focus) for the PNI slides, same
+# settings as qc_standard. Written to a dataset subfolder so they never mix with
+# the training dataset's masks in ${project_path}/qc_masks.
+defaults:
+  - /experiment/preprocessing/qc_standard
+  - override /data: pni_prostate
+  - _self_
+
+output_path: ${project_path}/qc_masks/${dataset.name}
