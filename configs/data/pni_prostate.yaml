@@ -26,7 +26,7 @@ dataset:
     prediction_run_id: "5ea2e294538f4f388d579969006fd615"
     # Per-tile QC artifact coverage (pni_prostate_qc_stats).
     qc_stats_run_id: "1e69887efe3c4f558213054282f490e8"
-    pni_detection_run_id: "6ac8a2d0a343492d8f82152302f46b46"
+    pni_detection_run_id: "c55b44af926d46e0836466fd26994c95"
 
   exclusions:
     bad_slides: []
