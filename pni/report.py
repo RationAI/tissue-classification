@@ -56,6 +56,15 @@ def detector_mask(run_id: str, class_name: str, folder: str) -> Mask:
     )
 
 
+#: Grid step of the pni_prostate tiling in microns: stride 112 px at ~0.486 mpp.
+GRID_STEP_UM = 54.4
+
+
+def contact_um(params: dict[str, str]) -> int:
+    """Largest distance between nerve and epithelium tile centres, rounded to 5 um."""
+    return int(5 * round(int(params.get("radius", "2")) * GRID_STEP_UM / 5))
+
+
 def threshold_note(params: dict[str, str]) -> str:
     """Czech sentence on the detection thresholds the run used."""
 
@@ -179,8 +188,8 @@ def main() -> None:
         ),
         preamble=(
             "Tyrkysově vyznačení kandidáti na perineurální invazi jsou místa, která"
-            " model klasifikuje jako nerv a hned vedle nich (v sousední dlaždici,"
-            " cca 110 µm) jako epitel."
+            " model klasifikuje jako nerv a hned vedle nich (do cca"
+            f" {contact_um(params)} µm) jako epitel."
             f"{threshold_note(params)}"
             " Nejde o diagnózy. Zobrazuje se jen nervová"
             " část kontaktu. Další vrstvy jsou při otevření vypnuté a zapínají se"

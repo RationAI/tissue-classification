@@ -7,9 +7,15 @@ defaults:
   - /class_mapping: collapse_alterations_to_other
   - _self_
 
-# Chosen on slides -17 and -21: 99% of annotated PNI polygons touched at ~460
-# regions; radius 1 fragments regions, radius 3 flags more plain nerves.
-radius: 2
+# Chosen first on slides -17 and -21 with argmax detections: radius 2 touched 99%
+# of annotated PNI polygons at ~460 regions; radius 1 fragmented regions, radius 3
+# flagged more plain nerves.
+# Third review round (on 6ac8a2d0): the pathologist saw candidates where the
+# epithelium lies near the nerve but does not touch it. Radius 2 accepts tile
+# centres ~110 um apart (footprints only abut); radius 1 keeps ~55 um, footprints
+# overlapping by half. Local sweep with the filters below: share of regions on
+# PNI 30 % -> 39 %, annotated PNI areas touched 104 -> 98 of 116.
+radius: 1
 min_tiles: 3
 
 # Pathologist review of the first report: Epithelium was oversensitive (asked for
