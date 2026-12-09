@@ -14,6 +14,12 @@ epithelium_min_prob: null
 min_tissue_coverage: 0.0
 tissue_stats_artifact_path: tissue_stats/test_tiles.parquet
 tissue_coverage_column: tile_tissue_coverage
+# Highest share of a tile covered by the QC Service's residual-artifact mask
+# (stain the H&E vectors do not explain: ink, dirt, pigment) for it to count as a
+# detection; null skips the check. Read from dataset.mlflow_artifacts.qc_stats_run_id.
+max_residual_coverage: null
+qc_stats_artifact_path: qc_stats/test_tiles.parquet
+residual_coverage_column: tile_residual_coverage
 # Resolution of the rasterised annotation masks (display only).
 annotation_mpp: 2.0
 # Sizes of the top-k region lists scored in stats/ranking.csv.
@@ -21,12 +27,14 @@ ranking_ks: [10, 20, 50, 100]
 
 metadata:
   run_name: PNI detection ${dataset.name}
-  description: "Perineural invasion candidates where ${nerve_class} and ${epithelium_class} detections meet within ${radius} grid steps, regions of at least ${min_tiles} tiles, from prediction run ${dataset.mlflow_artifacts.prediction_run_id}. A detection is an argmax tile with probability at least ${nerve_min_prob} (Nerve) / ${epithelium_min_prob} (Epithelium) and ${tissue_coverage_column} at least ${min_tissue_coverage}."
+  description: "Perineural invasion candidates where ${nerve_class} and ${epithelium_class} detections meet within ${radius} grid steps, regions of at least ${min_tiles} tiles, from prediction run ${dataset.mlflow_artifacts.prediction_run_id}. A detection is an argmax tile with probability at least ${nerve_min_prob} (Nerve) / ${epithelium_min_prob} (Epithelium) and ${tissue_coverage_column} at least ${min_tissue_coverage} (and ${residual_coverage_column} at most ${max_residual_coverage})."
   hyperparams:
     radius: ${radius}
     min_tiles: ${min_tiles}
     nerve_min_prob: ${nerve_min_prob}
     epithelium_min_prob: ${epithelium_min_prob}
     min_tissue_coverage: ${min_tissue_coverage}
+    max_residual_coverage: ${max_residual_coverage}
     prediction_run_id: ${dataset.mlflow_artifacts.prediction_run_id}
     tissue_stats_run_id: ${dataset.mlflow_artifacts.tissue_stats_run_id}
+    qc_stats_run_id: ${oc.select:dataset.mlflow_artifacts.qc_stats_run_id,null}

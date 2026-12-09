@@ -4,8 +4,10 @@ A tile is flagged when it is a Nerve detection and an Epithelium detection lies
 within ``radius`` grid steps, or the other way round: tumour glands in prostate
 are epithelial, so invasion shows up as the two classes meeting. A tile is a
 detection of a class when that class is its argmax, its probability reaches the
-class's ``*_min_prob`` (if set) and the tile is mostly tissue
-(``min_tissue_coverage``). The coverage floor keeps out tiles on the edge of the
+class's ``*_min_prob`` (if set), the tile is mostly tissue
+(``min_tissue_coverage``) and, if set, at most ``max_residual_coverage`` of it is
+a residual artifact of the QC Service (stain the H&E vectors do not explain: ink,
+dirt, pigment, blood). The coverage floor keeps out tiles on the edge of the
 section, which are mostly background, never seen in training and often called
 Nerve or Epithelium. Flagged tiles are
 joined into 8-connected regions on the stride grid, and regions smaller than
@@ -64,6 +66,7 @@ def detections(
     prob_column: str,
     min_prob: float | None,
     min_tissue_coverage: float,
+    max_residual_coverage: float | None = None,
 ) -> np.ndarray:
     """Tiles that count as a detection of one class.
 
@@ -76,11 +79,16 @@ def detections(
             argmax tile.
         min_tissue_coverage: Lowest share of the tile footprint that the tissue
             mask covers.
+        max_residual_coverage: Highest share of the tile footprint that the QC
+            residual-artifact mask may cover (column ``residual_coverage``);
+            ``None`` skips the check.
     """
     hit = tiles["pred"].to_numpy() == class_index
     if min_prob is not None:
         hit &= tiles[prob_column].to_numpy() >= min_prob
     hit &= tiles["tissue_coverage"].to_numpy() >= min_tissue_coverage
+    if max_residual_coverage is not None:
+        hit &= tiles["residual_coverage"].to_numpy() <= max_residual_coverage
     return hit
 
 
@@ -441,6 +449,24 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
             f"{missing} predicted tiles have no {config.tissue_coverage_column} in"
             f" tissue stats run {artifacts.tissue_stats_run_id}"
         )
+    max_residual = config.max_residual_coverage
+    if max_residual is not None:
+        qc = pd.read_parquet(
+            download_artifacts(
+                run_id=artifacts.qc_stats_run_id,
+                artifact_path=config.qc_stats_artifact_path,
+            ),
+            columns=["slide_id", "x", "y", config.residual_coverage_column],
+        ).rename(columns={config.residual_coverage_column: "residual_coverage"})
+        predictions = predictions.merge(
+            qc, on=["slide_id", "x", "y"], how="left", validate="one_to_one"
+        )
+        if predictions["residual_coverage"].isna().any():
+            missing = int(predictions["residual_coverage"].isna().sum())
+            raise ValueError(
+                f"{missing} predicted tiles have no {config.residual_coverage_column}"
+                f" in QC stats run {artifacts.qc_stats_run_id}"
+            )
     min_probs = {name: config[f"{name}_min_prob"] for name in ("nerve", "epithelium")}
     slides = pd.read_parquet(
         download_artifacts(
@@ -486,6 +512,7 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
                     prob_columns[name],
                     min_probs[name],
                     config.min_tissue_coverage,
+                    max_residual,
                 )
                 for name, index in (
                     ("nerve", nerve_index),
@@ -584,9 +611,15 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
             )
             mlflow.log_metric(f"regions_{stem}", len(regions))
             # Argmax tiles of each class kept, and dropped by the tissue floor
-            # (section edge) or by the probability threshold alone.
+            # (section edge), then by the residual-artifact cap, then by the
+            # probability threshold alone.
             low_tissue = (
                 tiles["tissue_coverage"].to_numpy() < config.min_tissue_coverage
+            )
+            artifact = (
+                ~low_tissue & (tiles["residual_coverage"].to_numpy() > max_residual)
+                if max_residual is not None
+                else np.zeros(len(tiles), dtype=bool)
             )
             for metric_name, index, detected in (
                 ("nerve", nerve_index, is_nerve),
@@ -599,8 +632,12 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
                     int((argmax & low_tissue).sum()),
                 )
                 mlflow.log_metric(
+                    f"{metric_name}_tiles_residual_{stem}",
+                    int((argmax & artifact).sum()),
+                )
+                mlflow.log_metric(
                     f"{metric_name}_tiles_low_prob_{stem}",
-                    int((argmax & ~low_tissue & ~detected).sum()),
+                    int((argmax & ~low_tissue & ~artifact & ~detected).sum()),
                 )
             mlflow.log_metric(f"nerve_regions_{stem}", len(nerve_regions))
             # Share of the Nerve tiles' footprint that the fused map calls Nerve.

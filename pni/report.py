@@ -71,9 +71,13 @@ def threshold_note(params: dict[str, str]) -> str:
             parts.append(f"{label} jen s pravděpodobností alespoň {p}")
     if (p := percent("min_tissue_coverage")) is not None and p != "0 %":
         parts.append(f"jen dlaždice pokryté tkání alespoň z {p} (potlačuje okraj řezu)")
-    if not parts:
-        return ""
-    return " Detekce bere " + "; ".join(parts) + "."
+    note = " Detekce bere " + "; ".join(parts) + "." if parts else ""
+    if (p := percent("max_residual_coverage")) is not None:
+        note += (
+            " Vynechává také dlaždice, kde artefakty (tuš, nečistoty, krev) podle"
+            f" kontroly kvality pokrývají víc než {p}."
+        )
+    return note
 
 
 def probability_mask(run_id: str, class_name: str, folder: str) -> Mask:

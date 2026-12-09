@@ -16,6 +16,15 @@ min_tiles: 3
 # ~60 %), and both classes fired on the edge of the section, giving false
 # contacts there. Edge tiles are mostly background; 0.5 keeps tiles at least half
 # on tissue.
-nerve_min_prob: null
 epithelium_min_prob: 0.6
 min_tissue_coverage: 0.5
+
+# Second review round. Nerve calls on the section edge are unsure (mean
+# probability ~0.52 there vs ~0.68 inside), and the pathologist also asked for a
+# stricter nerve. Local sweep with the filters above on -17 / -21: 0.6 keeps
+# 104/116 annotated PNI areas (from 111) and lifts the share of regions on PNI
+# from 14 % to 30 %; edge regions (< 100 um) fall from 244 to 80 over all slides.
+nerve_min_prob: 0.6
+# QC Service residual artifacts (ink, dirt, blood). No tile inside annotated PNI
+# reaches 0.1 (max 0.08); the cap removes ~5 % of regions, mostly on the edge.
+max_residual_coverage: 0.1
