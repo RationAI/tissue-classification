@@ -3,7 +3,7 @@ from kube_jobs import storage, submit_job
 
 submit_job(
     job_name="tissue-classification-quality-control",
-    cpu=8,
+    cpu=4,
     memory="16Gi",
     gpu=None,
     public=False,

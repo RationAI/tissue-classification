@@ -12,3 +12,12 @@ mask_source:
 
 splits:
   - test
+
+# The QC Service now nests its outputs as <check>/<output>/<slide file name>.
+# Use the binary per-pixel masks: coverage_stats counts every pixel > 0, and the
+# *_coverage outputs are smoothed 0-255 maps that would inflate it (~12x for
+# residual on -17).
+masks:
+  residual: "ResidualArtifactsAndCoverage/artifacts_per_pixel/{stem}.tiff"
+  folding: "FoldingFunction/folding_per_pixel/{stem}.tiff"
+  blur: "Piqe/blur_score_per_pixel/{stem}.tiff"
