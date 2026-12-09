@@ -2,7 +2,7 @@
 
 State of the perineural invasion (PNI) candidate detection on the `pni_prostate`
 dataset (case 2025_01403, slides -17, -21, -23, -25; -17 and -21 carry the
-pathologist's QuPath outlines). Last updated 2026-12-09.
+pathologist's QuPath outlines). Last updated 2026-12-10.
 
 ## Pipeline
 
@@ -13,7 +13,8 @@ qc (QC Service) -> qc_stats (per-tile residual / folding / blur coverage) ---^
 ```
 
 `pni.detect` flags tiles where a Nerve detection and an Epithelium detection lie
-within 2 grid steps (~110 um), joins flagged tiles into 8-connected regions of at
+within `radius` grid steps (one step = 112 px at ~0.486 mpp, ~54 um; currently
+radius 1, so tile centres at most ~55 um apart), joins flagged tiles into 8-connected regions of at
 least 3 tiles and ranks them by size. The report opens on the nerve part of each
 region ("nerve shape").
 
@@ -23,6 +24,7 @@ settings in `configs/experiment/preprocessing/pni_prostate_detection.yaml`):
 | Filter | Setting | Why |
 |---|---|---|
 | argmax class | Nerve / Epithelium | original rule |
+| `radius` | 1 | pathologist: candidates where epithelium is near but not touching the nerve |
 | `epithelium_min_prob` | 0.6 | pathologist: epithelium oversensitive |
 | `nerve_min_prob` | 0.6 | edge nerves are unsure; pathologist asked for stricter nerve |
 | `min_tissue_coverage` | 0.5 | edge tiles that are mostly background |
@@ -38,18 +40,33 @@ may not mark every PNI, so it is a lower bound).
 |---|---|---|---|---|---|---|---|
 | `58480c2d` | argmax only | 171/144/165/140 (620) | 103/121 (85.1 %) | 13.3 % | 945 | 121/121 | 11.0 % |
 | `6ac8a2d0` | + epithelium >= 0.6, tissue >= 0.5 | 127/116/171/123 (537) | 99/121 (81.8 %) | 18.1 % | 872 | 116/121 | 13.3 % |
-| **`c55b44af`** (current) | + nerve >= 0.6, residual <= 0.1 | 84/94/114/99 (391) | 97/121 (80.2 %) | **33.1 %** | 490 | 109/121 | 30.0 % |
+| `c55b44af` | + nerve >= 0.6, residual <= 0.1 | 84/94/114/99 (391) | 97/121 (80.2 %) | 33.1 % | 490 | 109/121 | 30.0 % |
+| **`500e662a`** (current) | + radius 2 -> 1 | 95/104/125/118 (442) | 96/121 (79.3 %) | **38.2 %** | 474 | 103/121 | 38.6 % |
+
+Radius 1 splits former radius-2 regions, so the number of nerve-shape candidates
+goes *up* (391 -> 442) while more of them sit on PNI. Candidates on annotated
+plain nerves (no PNI) fall from 99 to 80 (nerve shape, -17 + -21).
 
 Other run IDs (`configs/data/pni_prostate.yaml`): predictions `5ea2e294`, tissue
 stats `952a2b86`, tissue masks `e05a1680`, QC stats `1e69887e`.
 
-## Pathologist feedback (round 1, on `58480c2d`)
+## Pathologist feedback
+
+Round 1, on `58480c2d`:
 
 > Works quite well. Epithelium detection is a bit oversensitive, would raise the
 > threshold to ~60. Both detections like to catch on the edge of the section
 > where the target structure is not, giving false colocalisation signals.
 
-Round 2 report (`c55b44af`) not yet reviewed.
+Round 2, on `6ac8a2d0`:
+
+> Better, though not quite good. Maybe raise the nerve threshold further; in
+> places it seems too sensitive (= it detects where epithelium is near the nerve
+> but not in contact).
+
+The nerve threshold (`c55b44af`) answers the first half; "near but not in
+contact" is the contact radius, answered by `500e662a`. `c55b44af` was not sent;
+`500e662a` not yet reviewed.
 
 ## What we tried
 
@@ -130,10 +147,29 @@ the rasterised annotations, 116):
 pathologist still sees too many nerves. The cluster run `c55b44af` reproduced the
 local 490 regions exactly.
 
+### 6. Contact radius 1 — answers "near but not in contact"
+Radius 2 accepts nerve and epithelium tiles whose centres are up to ~110 um apart
+(diagonal ~154 um); their footprints only abut, so a ~100 um gap still counts.
+Radius 1 keeps centres within ~55 um, footprints overlapping by half. Local sweep
+with residual <= 0.1 (full regions):
+
+| Setting | Regions (all 4) | Regions -23 | Edge < 100 um | PNI areas touched | On PNI |
+|---|---|---|---|---|---|
+| radius 2, nerve 0.6 | 490 | 150 | 80 | 104/116 | 30.0 % |
+| radius 2, nerve 0.7 | 425 | 115 | 62 | 101/116 | 34.2 % |
+| **radius 1, nerve 0.6** | 474 | 138 | 52 | 98/116 | 38.6 % |
+| radius 1, nerve 0.7 | 391 | 97 | 38 | 90/116 | 45.2 % |
+
+Radius 1 beats a stricter nerve threshold on precision for 3 more lost PNI areas,
+and targets the reported error directly. The cluster run `500e662a` reproduced the
+local 474 regions. Tile resolution (~54 um per cell) still cannot resolve actual
+touching; contact on the fused map or smaller tiles would be the next step.
+
 ## What works / what does not
 
 Works:
 - Probability thresholds (epithelium 0.6, nerve 0.6): main precision gain.
+- Contact radius 1: fewer "near but not touching" contacts, precision 30 -> 39 %.
 - Tissue-coverage floor: removes half-empty edge tiles at no recall cost.
 - QC residual cap: small, safe gain (ink, dirt, blood).
 
